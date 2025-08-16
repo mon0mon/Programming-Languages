@@ -1,0 +1,24 @@
+package part07.ch81
+
+class Box<T>(private var contents: T) {
+    fun put(item: T) {
+        contents = item
+    }
+    fun get(): T = contents
+}
+
+class InBox<in T>(private var contents: T) {
+    fun put(item: T) {
+        contents = item
+    }
+    //  Type parameter T is declared as 'in' but occurs in 'out' position in type T
+//    fun get(): T = contents
+}
+
+class OutBox<out T>(private var contents: T) {
+    //  Type parameter T is declared as 'out' but occurs in 'in' position in type T
+//    fun put (item: T) {
+//        contents = item
+//    }
+    fun get(): T = contents
+}

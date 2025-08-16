@@ -1,0 +1,100 @@
+@startuml
+' https://en.wikipedia.org/wiki/Composition_over_inheritance
+' 상위 인터페이스
+interface Flyable {
+    + fly()
+}
+interface Quackable {
+    + quack()
+}
+' 하위 인터페이스 (상속)
+interface Turkeylike {
+    + gobble()
+}
+interface Ducklike
+
+' Flyable 상속 클래스
+class CannotFly {
+    + fly()
+}
+class FlyRocketPowered {
+    + fly()
+}
+class FlyWithWings {
+    + fly()
+}
+
+' Quackable 상속 클래스
+class DuckCall {
+    + quack()
+}
+class CannotQuack {
+    + quack()
+}
+class Quack {
+    + quack()
+}
+class Squeak {
+    + quack()
+}
+
+' Turkeylike 상속 클래스
+class DuckAdaptor {
+    + DuckAdaptor(final Ducklike)
+}
+
+' Ducklike 상속 클래스
+class Duck {
+    - Flyable flyBehavior
+    - Quackable quackBehavior
+    + display()
+    + fly()
+    + quack()
+    + setFlyBehavior()
+    + setQuackBehavior()
+    + swim()
+}
+class TurkeyAdaptor {
+    + gobble()
+}
+
+' Duck 상속 클래스
+class DuckTestDrive {
+    + main()
+}
+class MallardDuck {
+    + display()
+}
+class RedheadDuck {
+    + display()
+}
+class RubberDuck {
+    + display()
+}
+class DecoyDuck {
+    + display()
+}
+
+Flyable <|-- CannotFly
+Flyable <|-- FlyWithWings
+Flyable <|-- Turkeylike
+Flyable <|-- Ducklike
+Flyable <|-- FlyRocketPowered
+
+Quackable <|-- DuckCall
+Quackable <|-- CannotQuack
+Quackable <|-- Quack
+Quackable <|-- Squeak
+Quackable <|-- Ducklike
+
+Turkeylike <|-- DuckAdaptor
+
+Ducklike <|-- TurkeyAdaptor
+Ducklike <|-- Duck
+
+Duck <-- DuckTestDrive
+Duck <|-- MallardDuck
+Duck <|-- RedheadDuck
+Duck <|-- RubberDuck
+Duck <|-- DecoyDuck
+@enduml

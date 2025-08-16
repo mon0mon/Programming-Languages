@@ -1,0 +1,8 @@
+package part01.ch04
+
+fun main() {
+    var sum = 1
+    sum = sum + 2
+    sum += 3
+    println(sum)
+}

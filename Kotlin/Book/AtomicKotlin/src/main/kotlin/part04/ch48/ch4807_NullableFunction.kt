@@ -1,0 +1,14 @@
+package part04.ch48
+
+import atomictest.eq
+
+fun main() {
+    val returnTypeNullable: (String) -> Int? = { null }
+    val mightBeNull: ((String) -> Int)? = null
+    returnTypeNullable("abc") eq null
+    //  널 검사를 하지 않으면 컴파일 되지 않는다
+//      mightBeNull("abc")
+    if (mightBeNull != null) {
+        mightBeNull("abc")
+    }
+}

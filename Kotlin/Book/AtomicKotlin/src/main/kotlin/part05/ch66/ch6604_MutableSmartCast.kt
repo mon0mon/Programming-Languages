@@ -1,0 +1,21 @@
+package part05.ch66
+
+class SmartCast1(val c: Creature) {
+    fun contact() {
+        when(c) {
+            is Human -> c.greeting()
+            is Dog -> c.bark()
+            is Alien -> c.mobility()
+        }
+    }
+}
+
+class SmartCast2(var c: Creature) {
+    fun contact() {
+        when (val c= c) {
+            is Human -> c.greeting()
+            is Dog -> c.bark()
+            is Alien -> c.mobility()
+        }
+    }
+}

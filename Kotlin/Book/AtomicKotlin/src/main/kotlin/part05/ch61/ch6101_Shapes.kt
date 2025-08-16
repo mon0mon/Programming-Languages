@@ -1,0 +1,23 @@
+package part05.ch61
+
+interface Shape {
+    fun draw(): String
+    fun erase(): String
+}
+
+class Circle : Shape {
+    override fun draw() = "Circle.draw"
+    override fun erase() = "Circle.erase"
+}
+
+class Square : Shape {
+    override fun draw() = "Square.draw"
+    override fun erase() = "Square.erase"
+    fun color() = "Square.color"
+}
+
+class Triangle : Shape {
+    override fun draw() = "Triangle.draw"
+    override fun erase() = "Triangle.erase"
+    fun rotate() = "Triangle.rotate"
+}
